@@ -49,7 +49,7 @@ type Catalog @model {
   name: String!
   description: String
   status: String
-  catalogProducts: [CatalogProduct] @manyToMany
+  catalogProducts: [CatalogProduct] @hasMany
 }
 
 type Product @model {
@@ -59,10 +59,10 @@ type Product @model {
   status: String!
   origin: String
   ProductImages: [ProductImage] @hasMany
-  ProductFeatures: [ProductFeature] @manyToMany
-  ProductIndustries: [ProductIndustry] @manyToMany
-  ProductClientNeeds: [ProductClientNeed] @manyToMany
-  CatalogProducts: [CatalogProduct] @manyToMany
+  ProductFeatures: [ProductFeature] @hasMany
+  ProductIndustries: [ProductIndustry] @hasMany
+  ProductClientNeeds: [ProductClientNeed] @hasMany
+  CatalogProducts: [CatalogProduct] @hasMany
 }
 
 type Feature @model {
@@ -76,7 +76,7 @@ type Feature @model {
   icon_source: String
   UnitOfMeasure: UnitOfMeasure @belongsTo
   FeatureType: FeatureType @belongsTo
-  ProductFeatures: [ProductFeature] @manyToMany
+  ProductFeatures: [ProductFeature] @hasMany
 }
 
 # Many-to-many relationship

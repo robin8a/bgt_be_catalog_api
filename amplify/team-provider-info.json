@@ -10,6 +10,11 @@
       "StackName": "amplify-bgtbecatalogapi-dev-a4cf2",
       "StackId": "arn:aws:cloudformation:us-east-1:009908684781:stack/amplify-bgtbecatalogapi-dev-a4cf2/dd4231c0-772a-11f0-9a45-0e3d7d1da913",
       "AmplifyAppId": "d1vlonjuefg6gx"
+    },
+    "categories": {
+      "api": {
+        "bgtbecatalogapi": {}
+      }
     }
   }
 }
