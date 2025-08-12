@@ -1,0 +1,107 @@
+# This "input" configures a global authorization rule to enable public access to
+# all models in this schema. Learn more about authorization rules here: https://docs.amplify.aws/cli/graphql/authorization-rules
+input AMPLIFY { globalAuthRule: AuthRule = { allow: public } } # FOR TESTING ONLY!
+
+# The @model directive creates a DynamoDB table and
+# all the necessary CRUDL operations (Create, Read, Update, Delete, List).
+
+type Industry @model {
+  id: ID!
+  name: String!
+  icon_source: String!
+  description: String!
+  products: [ProductIndustry] @hasMany
+}
+
+type ClientNeed @model {
+  id: ID!
+  name: String!
+  icon_source: String!
+  description: String!
+  products: [ProductClientNeed] @hasMany
+}
+
+type FeatureType @model {
+  id: ID!
+  name: String!
+  description: String
+  order: Int
+  is_highlighted: Boolean
+  highlighted_style: AWSJSON
+  features: [Feature] @hasMany
+}
+
+type UnitOfMeasure @model {
+  id: ID!
+  engineering_unit: String!
+  is_float: Boolean
+  features: [Feature] @hasMany
+}
+
+type ProductImage @model {
+  id: ID!
+  name: String!
+  product: Product @belongsTo
+}
+
+type Catalog @model {
+  id: ID!
+  name: String!
+  description: String
+  status: String
+  catalogProducts: [CatalogProduct] @manyToMany
+}
+
+type Product @model {
+  id: ID!
+  name: String!
+  description: String!
+  status: String!
+  origin: String
+  ProductImages: [ProductImage] @hasMany
+  ProductFeatures: [ProductFeature] @manyToMany
+  ProductIndustries: [ProductIndustry] @manyToMany
+  ProductClientNeeds: [ProductClientNeed] @manyToMany
+  CatalogProducts: [CatalogProduct] @manyToMany
+}
+
+type Feature @model {
+  id: ID!
+  name: String!
+  description: String!
+  is_template: Boolean!
+  has_default_value: Boolean!
+  default_value: String
+  order: Int
+  icon_source: String
+  UnitOfMeasure: UnitOfMeasure @belongsTo
+  FeatureType: FeatureType @belongsTo
+  ProductFeatures: [ProductFeature] @manyToMany
+}
+
+# Many-to-many relationship
+
+type ProductIndustry @model {
+  id: ID!
+  product: Product @belongsTo
+  industry: Industry @belongsTo
+}
+
+type ProductClientNeed @model {
+  id: ID!
+  product: Product @belongsTo
+  clientNeed: ClientNeed @belongsTo
+}
+
+type ProductFeature @model {
+  id: ID!
+  value: String!
+  product: Product @belongsTo
+  feature: Feature @belongsTo
+}
+
+type CatalogProduct @model {
+  id: ID!
+  product: Product @belongsTo
+  catalog: Catalog @belongsTo
+}

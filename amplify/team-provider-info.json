@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-bgtbecatalogapi-dev-a4cf2-authRole",
+      "UnauthRoleArn": "arn:aws:iam::009908684781:role/amplify-bgtbecatalogapi-dev-a4cf2-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::009908684781:role/amplify-bgtbecatalogapi-dev-a4cf2-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-bgtbecatalogapi-dev-a4cf2-deployment",
+      "UnauthRoleName": "amplify-bgtbecatalogapi-dev-a4cf2-unauthRole",
+      "StackName": "amplify-bgtbecatalogapi-dev-a4cf2",
+      "StackId": "arn:aws:cloudformation:us-east-1:009908684781:stack/amplify-bgtbecatalogapi-dev-a4cf2/dd4231c0-772a-11f0-9a45-0e3d7d1da913",
+      "AmplifyAppId": "d1vlonjuefg6gx"
+    }
+  }
+}
