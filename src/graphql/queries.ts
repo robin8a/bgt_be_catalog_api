@@ -182,6 +182,14 @@ export const getProductImage = /* GraphQL */ `query GetProductImage($id: ID!) {
   getProductImage(id: $id) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
@@ -211,6 +219,14 @@ export const listProductImages = /* GraphQL */ `query ListProductImages(
     items {
       id
       name
+      alt_text
+      caption
+      display_order
+      is_primary
+      s3_key
+      s3_url
+      file_size
+      file_type
       createdAt
       updatedAt
       productProductImagesId

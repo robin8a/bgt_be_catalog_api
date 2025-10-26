@@ -263,6 +263,14 @@ export const onCreateProductImage = /* GraphQL */ `subscription OnCreateProductI
   onCreateProductImage(filter: $filter) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
@@ -289,6 +297,14 @@ export const onUpdateProductImage = /* GraphQL */ `subscription OnUpdateProductI
   onUpdateProductImage(filter: $filter) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
@@ -315,6 +331,14 @@ export const onDeleteProductImage = /* GraphQL */ `subscription OnDeleteProductI
   onDeleteProductImage(filter: $filter) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name

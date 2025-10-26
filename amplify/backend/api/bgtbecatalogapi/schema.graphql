@@ -41,6 +41,14 @@ type UnitOfMeasure @model {
 type ProductImage @model {
   id: ID!
   name: String!
+  alt_text: String
+  caption: String
+  display_order: Int
+  is_primary: Boolean
+  s3_key: String
+  s3_url: String
+  file_size: String
+  file_type: String
   product: Product @belongsTo
 }
 

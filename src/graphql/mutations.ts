@@ -282,6 +282,14 @@ export const createProductImage = /* GraphQL */ `mutation CreateProductImage(
   createProductImage(input: $input, condition: $condition) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
@@ -309,6 +317,14 @@ export const updateProductImage = /* GraphQL */ `mutation UpdateProductImage(
   updateProductImage(input: $input, condition: $condition) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
@@ -336,6 +352,14 @@ export const deleteProductImage = /* GraphQL */ `mutation DeleteProductImage(
   deleteProductImage(input: $input, condition: $condition) {
     id
     name
+    alt_text
+    caption
+    display_order
+    is_primary
+    s3_key
+    s3_url
+    file_size
+    file_type
     product {
       id
       name
